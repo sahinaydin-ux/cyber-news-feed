@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -39,24 +38,42 @@
             margin: 0;
             padding: 0;
             transition: background-color 0.3s, color 0.3s;
-            display: flex; flex-direction: column; min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
-        .container { max-width: 1000px; margin: 0 auto; padding: 20px; flex: 1; width: 100%; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; flex: 1; width: 100%; box-sizing: border-box; }
 
         header {
-            display: flex; justify-content: space-between; align-items: center;
-            padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border);
+            margin-bottom: 20px;
         }
         h1 {
-            font-family: 'JetBrains Mono', monospace; color: var(--accent); margin: 0;
-            font-size: 1.8rem; text-shadow: 0 0 5px var(--accent-glow);
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--accent);
+            margin: 0;
+            font-size: 1.8rem;
+            text-shadow: 0 0 5px var(--accent-glow);
         }
         .header-controls { display: flex; gap: 15px; align-items: center; }
         .icon-btn {
-            background: none; border: 1px solid var(--border); color: var(--text-main);
-            padding: 8px 12px; border-radius: 6px; cursor: pointer; font-size: 1.1rem; transition: all 0.2s;
-            text-decoration: none; display: flex; align-items: center; justify-content: center;
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
         .fa-sun { color: var(--sun-color); filter: drop-shadow(0 0 3px var(--sun-color)); }
@@ -65,8 +82,15 @@
         .filter-container { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
         .filter-label { font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-weight: bold; margin-right: 5px; }
         .filter-btn {
-            background-color: var(--card-bg); border: 1px solid var(--border); color: var(--text-muted);
-            padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s;
         }
         .filter-btn:hover, .filter-btn.active { background-color: var(--accent); color: #000; border-color: var(--accent); }
         .filter-btn.zeroday-btn { border-color: var(--danger); color: var(--danger); }
@@ -74,60 +98,92 @@
 
         .grid { display: flex; flex-direction: column; gap: 20px; }
         .card {
-            background-color: var(--card-bg); border: 1px solid var(--border); border-radius: 6px;
-            padding: 20px; display: flex; flex-direction: column; position: relative;
-            transition: transform 0.2s; overflow: hidden; border-left: 4px solid var(--accent);
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.2s;
+            overflow: hidden;
+            border-left: 4px solid var(--accent);
         }
         .card:hover { transform: translateX(5px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); border-color: var(--accent); }
-        
+
         .zeroday-banner {
-            background-color: var(--danger); color: #fff; font-size: 0.7rem; font-weight: bold;
-            padding: 4px 8px; position: absolute; top: 0; right: 0;
-            border-bottom-left-radius: 6px; animation: pulse 1.5s infinite;
+            background-color: var(--danger);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 4px 8px;
+            position: absolute;
+            top: 0;
+            right: 0;
+            border-bottom-left-radius: 6px;
+            animation: pulse 1.5s infinite;
         }
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
 
-        .meta { display: flex; gap: 15px; margin-bottom: 8px; font-size: 0.75rem; font-family: 'JetBrains Mono'; align-items: center;}
+        .meta { display: flex; gap: 15px; margin-bottom: 8px; font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; align-items: center; }
         .source-badge { font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: var(--source-badge-bg); }
         .date-badge { color: var(--text-muted); }
-        
+
         h2 { font-size: 1.2rem; margin: 0 0 12px 0; line-height: 1.3; }
         h2 a { color: var(--text-main); text-decoration: none; }
         h2 a:hover { color: var(--accent); text-decoration: underline; }
-        
+
         .summary { font-size: 0.94rem; line-height: 1.65; color: var(--text-main); margin-bottom: 15px; }
         .summary p { margin: 6px 0; }
         .summary strong { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
 
         .card-footer {
-            border-top: 1px solid var(--border); padding-top: 12px;
-            display: flex; justify-content: flex-end; align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 12px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
         }
         .share-links { display: flex; gap: 15px; }
         .share-icon { color: var(--text-muted); font-size: 1.1rem; transition: 0.2s; }
         .share-icon:hover { color: var(--accent); transform: scale(1.1); }
-        
+
         .no-content {
-            display: none; text-align: center; padding: 40px;
-            background: var(--card-bg); border: 1px dashed var(--border);
-            border-radius: 6px; color: var(--text-muted); font-family: 'JetBrains Mono';
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background: var(--card-bg);
+            border: 1px dashed var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+            font-family: 'JetBrains Mono', monospace;
         }
 
         .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 40px; }
         .page-btn {
-            background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main);
-            padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: bold;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
         }
         .page-btn:hover { border-color: var(--accent); color: var(--accent); }
         .page-btn:disabled { opacity: 0.5; cursor: not-allowed; border-color: var(--border); color: var(--text-muted); }
-        .page-info { align-self: center; font-family: 'JetBrains Mono'; font-size: 0.9rem; }
+        .page-info { align-self: center; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
 
         footer { margin-top: 50px; text-align: center; color: var(--text-muted); font-size: 0.85rem; padding-bottom: 20px; }
         .heart { color: #ff003c; animation: beat 1s infinite alternate; display: inline-block; }
-        
+
         .export-btn {
-            background-color: var(--card-bg); border: 1px solid var(--accent); color: var(--accent);
-            padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold;
+            background-color: var(--card-bg);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
         }
         .export-btn:hover { background-color: var(--accent); color: #000; }
     </style>
@@ -138,8 +194,8 @@
     <header>
         <div>
             <h1>/// CYBER_INTEL_FEED</h1>
-            <small style="font-family: 'JetBrains Mono'; color: var(--text-muted);">
-                Status: <span style="color:var(--accent)">ONLINE</span> | 2026-12-07 20:25 UTC
+            <small style="font-family: 'JetBrains Mono', monospace; color: var(--text-muted);">
+                Status: <span style="color:var(--accent)">ONLINE</span> | 2026-12-07 20:49 UTC
             </small>
         </div>
         <div class="header-controls">
@@ -151,42 +207,42 @@
     <div class="controls-bar">
         <div class="filter-container">
             <span class="filter-label">SOURCES:</span>
-            <button class="filter-btn active" onclick="applyFilter('all')">ALL</button>
-            <button class="filter-btn zeroday-btn" onclick="applyFilter('zeroday')">ZERO DAY</button>
+            <button class="filter-btn active" onclick="applyFilter('all', event)">ALL</button>
+            <button class="filter-btn zeroday-btn" onclick="applyFilter('zeroday', event)">ZERO DAY</button>
+
             
+            <button class="filter-btn" onclick="applyFilter('CISA Advisories', event)">CISA Advisories</button>
             
-            <button class="filter-btn" onclick="applyFilter('CISA Advisories')">CISA Advisories</button>
+            <button class="filter-btn" onclick="applyFilter('CISA ICS (OT)', event)">CISA ICS (OT)</button>
             
-            <button class="filter-btn" onclick="applyFilter('CISA ICS (OT)')">CISA ICS (OT)</button>
+            <button class="filter-btn" onclick="applyFilter('MSRC Updates', event)">MSRC Updates</button>
             
-            <button class="filter-btn" onclick="applyFilter('MSRC Updates')">MSRC Updates</button>
+            <button class="filter-btn" onclick="applyFilter('The Hacker News', event)">The Hacker News</button>
             
-            <button class="filter-btn" onclick="applyFilter('The Hacker News')">The Hacker News</button>
+            <button class="filter-btn" onclick="applyFilter('BleepingComputer', event)">BleepingComputer</button>
             
-            <button class="filter-btn" onclick="applyFilter('BleepingComputer')">BleepingComputer</button>
+            <button class="filter-btn" onclick="applyFilter('Google Security', event)">Google Security</button>
             
-            <button class="filter-btn" onclick="applyFilter('Google Security')">Google Security</button>
+            <button class="filter-btn" onclick="applyFilter('The Register', event)">The Register</button>
             
-            <button class="filter-btn" onclick="applyFilter('The Register')">The Register</button>
+            <button class="filter-btn" onclick="applyFilter('SANS ISC', event)">SANS ISC</button>
             
-            <button class="filter-btn" onclick="applyFilter('SANS ISC')">SANS ISC</button>
+            <button class="filter-btn" onclick="applyFilter('Krebs on Security', event)">Krebs on Security</button>
             
-            <button class="filter-btn" onclick="applyFilter('Krebs on Security')">Krebs on Security</button>
+            <button class="filter-btn" onclick="applyFilter('Schneier on Security', event)">Schneier on Security</button>
             
-            <button class="filter-btn" onclick="applyFilter('Schneier on Security')">Schneier on Security</button>
+            <button class="filter-btn" onclick="applyFilter('Palo Alto Unit 42', event)">Palo Alto Unit 42</button>
             
-            <button class="filter-btn" onclick="applyFilter('Palo Alto Unit 42')">Palo Alto Unit 42</button>
+            <button class="filter-btn" onclick="applyFilter('Trend Micro', event)">Trend Micro</button>
             
-            <button class="filter-btn" onclick="applyFilter('Trend Micro')">Trend Micro</button>
+            <button class="filter-btn" onclick="applyFilter('Dark Reading', event)">Dark Reading</button>
             
-            <button class="filter-btn" onclick="applyFilter('Dark Reading')">Dark Reading</button>
+            <button class="filter-btn" onclick="applyFilter('Threatpost', event)">Threatpost</button>
             
-            <button class="filter-btn" onclick="applyFilter('Threatpost')">Threatpost</button>
-            
-            <button class="filter-btn" onclick="applyFilter('Exploit-DB')">Exploit-DB</button>
+            <button class="filter-btn" onclick="applyFilter('Exploit-DB', event)">Exploit-DB</button>
             
         </div>
-        
+
         <div style="display:flex; justify-content:flex-end; margin-top:10px;">
             <button class="export-btn" onclick="exportToExcel()"><i class="fas fa-file-excel"></i> Export CSV</button>
         </div>
@@ -194,18 +250,41 @@
 
     <div class="grid" id="newsGrid">
         
-        <article class="card" 
-                 data-source="SANS ISC" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="false">
+
             
+
+            <div class="meta">
+                <span class="source-badge">BleepingComputer</span>
+                <span class="date-badge"> | 2026-12-07 20:30</span>
+            </div>
+            <h2><a href="https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" target="_blank">LG Energy Solution cyberattack disrupts global production</a></h2>
+            <div class="summary"><p><strong>Summary:</strong> LG Energy Solution Co. suspended production at all its global facilities as a precaution after detecting a cyberattack over the weekend. [...]</p></div>
+
+            <div class="card-footer">
+                <div class="share-links">
+                    <a href="https://wa.me/?text=https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" target="_blank" class="share-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/intent/tweet?text=LG Energy Solution cyberattack disrupts global production&url=https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="mailto:?subject=Cyber Intel&body=LG Energy Solution cyberattack disrupts global production - https://www.bleepingcomputer.com/news/security/lg-energy-solution-cyberattack-disrupts-global-production/" class="share-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </article>
+        
+        <article class="card"
+                 data-source="SANS ISC"
+                 data-zeroday="false">
+
             
-            
+
             <div class="meta">
                 <span class="source-badge">SANS ISC</span>
                 <span class="date-badge"> | 2026-12-07 20:05</span>
             </div>
             <h2><a href="https://isc.sans.edu/diary/rss/33582" target="_blank">One Does Not Simply Panic About Agentic AI, (Mon, Dec 7th)</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> If you&&#x23&#x3b;x26&#x3b;&#x23&#x3b;39&#x3b;ve been reading any cybersecurity marketing lately, you will have been told that Agentic Offensive Frameworks (AOFs) are about to rewrite the threat landscape. Every vendor has a story about autonomous AI attackers and the dangers they pose, and every story ends with a product. &#xd;</p></div>
+            <div class="summary"><p><strong>Summary:</strong> If you&amp;#;x26;#;39;ve been reading any cybersecurity marketing lately, you will have been told that Agentic Offensive Frameworks (AOFs) are about to rewrite the threat landscape. Every vendor has a story about autonomous AI attackers and the dangers they pose, and every story ends with a product.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -217,12 +296,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Register" 
+        <article class="card"
+                 data-source="The Register"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 20:03</span>
@@ -240,12 +319,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Register" 
+        <article class="card"
+                 data-source="The Register"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 19:30</span>
@@ -263,12 +342,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Register" 
+        <article class="card"
+                 data-source="The Register"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 19:02</span>
@@ -286,12 +365,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-07 18:25</span>
@@ -309,18 +388,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="Dark Reading" 
+        <article class="card"
+                 data-source="Dark Reading"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">Dark Reading</span>
                 <span class="date-badge"> | 2026-12-07 18:20</span>
             </div>
             <h2><a href="https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk" target="_blank">Access Reviews Are Compliance Theater; Here's What Actually Reduces Risk</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> Most of today's access reviews focus on compliance rather than effectiveness. This is what you should do instead.</p></div>
+            <div class="summary"><p><strong>Summary:</strong> Most of today&#x27;s access reviews focus on compliance rather than effectiveness. This is what you should do instead.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -332,18 +411,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Hacker News" 
+        <article class="card"
+                 data-source="The Hacker News"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 17:50</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" target="_blank">AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack "faster and more technically complex than the last." According to CrowdStrike Counter Adversary Operations (CAO), the "human guided agentic attack" took place between October 4 and 9, 2026, and involved the attacker compromising the Apereo</p></div>
+            <div class="summary"><p><strong>Summary:</strong> An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack &quot;faster and more technically complex than the last.&quot; According to CrowdStrike Counter Adversary Operations (CAO), the &quot;human guided agentic attack&quot; took place between October 4 and 9, 2026, and involved the attacker compromising the Apereo</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -355,18 +434,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Register" 
+        <article class="card"
+                 data-source="The Register"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 17:42</span>
             </div>
             <h2><a href="https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992" target="_blank">DoorDash data haul tops 273M email addresses</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> Some customers say Have I Been Pwned delivered their first warning, despite company's notification assurances</p></div>
+            <div class="summary"><p><strong>Summary:</strong> Some customers say Have I Been Pwned delivered their first warning, despite company&#x27;s notification assurances</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -378,12 +457,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Register" 
+        <article class="card"
+                 data-source="The Register"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 16:15</span>
@@ -401,18 +480,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Hacker News" 
+        <article class="card"
+                 data-source="The Hacker News"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 16:12</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" target="_blank">⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get</p></div>
+            <div class="summary"><p><strong>Summary:</strong> How much can go wrong while you&#x27;re doing everything you&#x27;re supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week&#x27;s security news. What&#x27;s worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -424,18 +503,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="Dark Reading" 
+        <article class="card"
+                 data-source="Dark Reading"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">Dark Reading</span>
                 <span class="date-badge"> | 2026-12-07 15:55</span>
             </div>
             <h2><a href="https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day" target="_blank">Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions.</p></div>
+            <div class="summary"><p><strong>Summary:</strong> An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users&#x27; Outlook Web Access sessions.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -447,18 +526,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-07 15:00</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/" target="_blank">Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions. [...]</p></div>
+            <div class="summary"><p><strong>Summary:</strong> Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game&#x27;s launch and how compromised gaming PCs can expose corporate credentials and sessions. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -470,12 +549,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-07 14:51</span>
@@ -493,12 +572,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Register" 
+        <article class="card"
+                 data-source="The Register"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 14:45</span>
@@ -516,12 +595,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Hacker News" 
+        <article class="card"
+                 data-source="The Hacker News"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 13:44</span>
@@ -539,12 +618,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Register" 
+        <article class="card"
+                 data-source="The Register"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 13:15</span>
@@ -562,18 +641,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Hacker News" 
+        <article class="card"
+                 data-source="The Hacker News"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 12:56</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" target="_blank">TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. "Successful exploitation could allow an attacker to execute code on affected devices over a network.</p></div>
+            <div class="summary"><p><strong>Summary:</strong> TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. &quot;Successful exploitation could allow an attacker to execute code on affected devices over a network.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -585,12 +664,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-07 12:21</span>
@@ -608,12 +687,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="Schneier on Security" 
+        <article class="card"
+                 data-source="Schneier on Security"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">Schneier on Security</span>
                 <span class="date-badge"> | 2026-12-07 12:03</span>
@@ -631,18 +710,41 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Register" 
+        <article class="card"
+                 data-source="CISA Advisories"
+                 data-zeroday="true">
+
+            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+
+            <div class="meta">
+                <span class="source-badge">CISA Advisories</span>
+                <span class="date-badge"> | 2026-12-07 12:00</span>
+            </div>
+            <h2><a href="https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank">CISA Adds One Known Exploited Vulnerability to Catalog</a></h2>
+            <div class="summary"><p><strong>Summary:</strong> CISA has added one new vulnerability to its Known Exploited Vulnerabilities (KEV) Catalog, based on evidence of active exploitation. CVE-2026-145693 Microsoft Exchange Server Improper Neutralization of Input During Web Page Generation (Cross-site Scripting) Vulnerability This type of vulnerability is a frequent attack vector for malicious cyber actors and poses significant risks to the federal enterprise. Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk...</p></div>
+
+            <div class="card-footer">
+                <div class="share-links">
+                    <a href="https://wa.me/?text=https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" class="share-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/intent/tweet?text=CISA Adds One Known Exploited Vulnerability to Catalog&url=https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="mailto:?subject=Cyber Intel&body=CISA Adds One Known Exploited Vulnerability to Catalog - https://www.cisa.gov/news-events/alerts/2026/12/07/cisa-adds-one-known-exploited-vulnerability-catalog" class="share-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </article>
+        
+        <article class="card"
+                 data-source="The Register"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 11:45</span>
             </div>
             <h2><a href="https://www.theregister.com/security/2026/12/07/remember-that-week-when-the-sky-was-falling-because-encryption-was-almost-broken-only-except-it-wasnt-at-all/5314769" target="_blank">Remember that week when the sky was falling because encryption was almost broken, only except it wasn't at all?</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> But, hey, it's never too early to start moving to better encryption</p></div>
+            <div class="summary"><p><strong>Summary:</strong> But, hey, it&#x27;s never too early to start moving to better encryption</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -654,18 +756,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Hacker News" 
+        <article class="card"
+                 data-source="The Hacker News"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 11:39</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html" target="_blank">Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including himself and his family. "Poland was ruled for years by an organized criminal group," Tusk wrote in an X post, referring to the Law and Justice (</p></div>
+            <div class="summary"><p><strong>Summary:</strong> Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including himself and his family. &quot;Poland was ruled for years by an organized criminal group,&quot; Tusk wrote in an X post, referring to the Law and Justice (</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -677,12 +779,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-07 11:18</span>
@@ -700,12 +802,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-07 09:34</span>
@@ -723,12 +825,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="MSRC Updates" 
+        <article class="card"
+                 data-source="MSRC Updates"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">MSRC Updates</span>
                 <span class="date-badge"> | 2026-12-07 09:19</span>
@@ -746,12 +848,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="MSRC Updates" 
+        <article class="card"
+                 data-source="MSRC Updates"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">MSRC Updates</span>
                 <span class="date-badge"> | 2026-12-07 09:19</span>
@@ -769,12 +871,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="MSRC Updates" 
+        <article class="card"
+                 data-source="MSRC Updates"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">MSRC Updates</span>
                 <span class="date-badge"> | 2026-12-07 09:15</span>
@@ -792,12 +894,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="MSRC Updates" 
+        <article class="card"
+                 data-source="MSRC Updates"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">MSRC Updates</span>
                 <span class="date-badge"> | 2026-12-07 09:14</span>
@@ -815,12 +917,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-07 08:30</span>
@@ -838,12 +940,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Hacker News" 
+        <article class="card"
+                 data-source="The Hacker News"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 08:28</span>
@@ -861,18 +963,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Hacker News" 
+        <article class="card"
+                 data-source="The Hacker News"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 06:16</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" target="_blank">New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the reader's webmail session when it is opened and certain other interaction conditions are met. The flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects</p></div>
+            <div class="summary"><p><strong>Summary:</strong> Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the reader&#x27;s webmail session when it is opened and certain other interaction conditions are met. The flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -884,12 +986,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="The Hacker News" 
+        <article class="card"
+                 data-source="The Hacker News"
                  data-zeroday="true">
-            
+
             <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
-            
+
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 05:42</span>
@@ -907,12 +1009,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="SANS ISC" 
+        <article class="card"
+                 data-source="SANS ISC"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">SANS ISC</span>
                 <span class="date-badge"> | 2026-12-07 02:15</span>
@@ -930,18 +1032,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-06 21:27</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" target="_blank">ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to "hack back" and compromise the attacker's environment. [...]</p></div>
+            <div class="summary"><p><strong>Summary:</strong> An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to &quot;hack back&quot; and compromise the attacker&#x27;s environment. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -953,18 +1055,18 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="SANS ISC" 
+        <article class="card"
+                 data-source="SANS ISC"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">SANS ISC</span>
                 <span class="date-badge"> | 2026-12-06 21:21</span>
             </div>
             <h2><a href="https://isc.sans.edu/diary/rss/33578" target="_blank">Wireshark 5.0.0 Released, (Sun, Dec 6th)</a></h2>
-            <div class="summary"><p><strong>Summary:</strong> A new major Wireshark version was released: version 5.&#xd;</p></div>
+            <div class="summary"><p><strong>Summary:</strong> A new major Wireshark version was released: version 5.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -976,12 +1078,12 @@
             </div>
         </article>
         
-        <article class="card" 
-                 data-source="BleepingComputer" 
+        <article class="card"
+                 data-source="BleepingComputer"
                  data-zeroday="false">
+
             
-            
-            
+
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-06 21:01</span>
@@ -1007,22 +1109,22 @@
     </div>
 
     <div class="pagination" id="paginationControls">
-        <button class="page-btn" onclick="changePage(-1)" id="prevBtn">< Previous</button>
+        <button class="page-btn" onclick="changePage(-1)" id="prevBtn">&lt; Previous</button>
         <span class="page-info" id="pageInfo">Page 1</span>
-        <button class="page-btn" onclick="changePage(1)" id="nextBtn">Next ></button>
+        <button class="page-btn" onclick="changePage(1)" id="nextBtn">Next &gt;</button>
     </div>
 
     <footer>
-        Developed by <a href="https://github.com/sahinaydin-ux/cyber-news-feed" style="color:var(--text-main);text-decoration:none;font-weight:bold;">Merve Guler</a> 
+        Developed by <a href="https://github.com/sahinaydin-ux/cyber-news-feed" style="color:var(--text-main);text-decoration:none;font-weight:bold;">Merve Guler</a>
         <span class="heart">🩷</span>
     </footer>
 </div>
 
 <script>
     const cards = Array.from(document.querySelectorAll('.card'));
-    const itemsPerPage = 9; 
+    const itemsPerPage = 9;
     let currentPage = 1;
-    let filteredCards = cards; 
+    let filteredCards = cards;
 
     const toggleBtn = document.getElementById('themeToggle');
     const icon = toggleBtn.querySelector('i');
@@ -1047,9 +1149,11 @@
         }
     });
 
-    function applyFilter(criteria) {
+    function applyFilter(criteria, ev) {
         document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-        event.target.classList.add('active');
+        if (ev && ev.target) {
+            ev.target.classList.add('active');
+        }
 
         filteredCards = cards.filter(card => {
             const source = card.getAttribute('data-source');
@@ -1063,7 +1167,7 @@
 
         const noContentMsg = document.getElementById('noContentMsg');
         const grid = document.getElementById('newsGrid');
-        
+
         if (filteredCards.length === 0) {
             noContentMsg.style.display = 'block';
             grid.style.display = 'none';
@@ -1095,7 +1199,7 @@
     function changePage(direction) {
         currentPage += direction;
         renderPagination();
-        window.scrollTo(0, 0); 
+        window.scrollTo(0, 0);
     }
 
     function exportToExcel() {
