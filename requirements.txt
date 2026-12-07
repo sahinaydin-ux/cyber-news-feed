@@ -1,5 +1,5 @@
 feedparser
-google-generativeai
+google-genai
 jinja2
 requests
 pytz
