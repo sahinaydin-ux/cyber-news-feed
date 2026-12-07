@@ -2,6 +2,7 @@ import os
 import json
 import time
 import re
+import html
 import pytz
 from datetime import datetime, timedelta
 from jinja2 import Template
@@ -417,9 +418,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 # --- 3. BACKEND LOGIC ---
 
 def clean_html(raw_html):
-    """Remove HTML tags and cut cleanly."""
+    """Remove HTML tags, decode HTML entities, and cut cleanly."""
     cleanr = re.compile('<.*?>')
-    cleantext = re.sub(cleanr, '', raw_html)
+    cleantext = re.sub(cleanr, '', raw_html or '')
+    cleantext = html.unescape(html.unescape(cleantext))
     cleantext = re.sub(r'\s+', ' ', cleantext).strip()
     if len(cleantext) > 500:
         return cleantext[:500].rsplit(' ', 1)[0] + "..."
@@ -444,10 +446,10 @@ def format_structured_html(raw_ai_text):
         if ":" in line:
             label, content = line.split(":", 1)
             if any(k in label.lower() for k in ["severity", "summary", "impact", "action"]):
-                html_parts.append(f"<p><strong>{label.strip()}:</strong> {content.strip()}</p>")
+                html_parts.append(f"<p><strong>{html.escape(label.strip())}:</strong> {html.escape(content.strip())}</p>")
                 continue
-        html_parts.append(f"<p>{line}</p>")
-    return "".join(html_parts) if html_parts else f"<p>{raw_ai_text.strip()}</p>"
+        html_parts.append(f"<p>{html.escape(line)}</p>")
+    return "".join(html_parts) if html_parts else f"<p>{html.escape(raw_ai_text.strip())}</p>"
 
 def load_history():
     """Load existing articles from JSON."""
@@ -488,7 +490,7 @@ def fetch_rss_feeds():
                     continue
 
                 if pub_date > time_limit:
-                    title = entry.get('title', '').strip()
+                    title = html.unescape(entry.get('title', '').strip())
                     raw_summary = entry.get('summary', entry.get('description', ''))
                     clean_summary = clean_html(raw_summary)
 
@@ -520,7 +522,7 @@ def process_ai_summaries(articles_to_process):
         print("[!] No GEMINI_API_KEY found. Skipping AI.")
         for art in articles_to_process:
             if not art.get("summary"):
-                art["summary"] = f"<p><strong>Summary:</strong> {art['raw_summary']}</p>"
+                art["summary"] = f"<p><strong>Summary:</strong> {html.escape(art['raw_summary'])}</p>"
         return articles_to_process
 
     client = genai.Client(api_key=api_key)
@@ -568,8 +570,69 @@ def process_ai_summaries(articles_to_process):
         except Exception as e:
             print(f"    [!] AI Error: {e}")
             if not article.get("summary"):
-                article["summary"] = f"<p><strong>Summary:</strong> {article['raw_summary']}</p>"
+                article["summary"] = f"<p><strong>Summary:</strong> {html.escape(article['raw_summary'])}</p>"
             article["processed"] = True
             kept_articles.append(article)
 
-    return kept_
+    return kept_articles
+
+def main():
+    history = load_history()
+    history_by_link = {item['link']: item for item in history if item.get('link')}
+
+    fresh_news = fetch_rss_feeds()
+    new_unique_news = [item for item in fresh_news if item.get('link') and item['link'] not in history_by_link]
+
+    unstructured_existing = [
+        item for item in history
+        if not is_structured_summary(item.get("summary", "")) and not is_noise_item(item.get("title", ""), item.get("raw_summary", ""))
+    ]
+    unstructured_links = {item.get("link") for item in unstructured_existing if item.get("link")}
+
+    work_queue = new_unique_news + unstructured_existing
+
+    if work_queue:
+        print(f"[*] Processing {len(work_queue)} articles ({len(new_unique_news)} new, {len(unstructured_existing)} unstructured).")
+        processed_items = process_ai_summaries(work_queue)
+        processed_by_link = {item['link']: item for item in processed_items if item.get('link')}
+
+        updated_history = []
+        for old_item in history:
+            link = old_item.get("link")
+            if link in unstructured_links:
+                if link in processed_by_link:
+                    updated_history.append(processed_by_link[link])
+            else:
+                updated_history.append(old_item)
+
+        full_list = processed_items + updated_history
+        deduped = {}
+        for item in full_list:
+            key = item.get("link") or item.get("title")
+            if key and key not in deduped:
+                deduped[key] = item
+
+        final_list = list(deduped.values())
+        final_list.sort(key=lambda x: x.get('timestamp', ''), reverse=True)
+        final_list = final_list[:MAX_HISTORY]
+        save_history(final_list)
+        print(f"[*] Database updated. Total articles: {len(final_list)}")
+    else:
+        print("[*] No new or unstructured articles found. Generating page from history.")
+        final_list = history
+
+    template = Template(HTML_TEMPLATE)
+    output_html = template.render(
+        items=final_list,
+        last_updated=datetime.now().strftime("%Y-%m-%d %H:%M UTC"),
+        github_repo=GITHUB_REPO,
+        all_sources=list(FEED_CONFIG.keys())
+    )
+
+    with open("index.html", "w", encoding="utf-8") as f:
+        f.write(output_html)
+
+    print("[+] index.html generated successfully.")
+
+if __name__ == "__main__":
+    main()
