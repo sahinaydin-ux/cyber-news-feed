@@ -13,7 +13,7 @@ from google import genai
 GITHUB_REPO = "https://github.com/sahinaydin-ux/cyber-news-feed"
 DATA_FILE = "data/articles.json"
 MAX_HISTORY = 600
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-3.5-flash-lite"
 
 # KAYNAK YAPILANDIRMASI (İsim: RSS/Atom Linki)
 # Kurumsal BT, Bulut/Kimlik, Üretim/OT ve Tedarik Zinciri odaklı kaynaklar
