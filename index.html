@@ -4,12 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cyber Threat Intel | Merve Guler</title>
+    <title>Executive Cyber Threat Intel</title>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            /* DARK MODE VARIABLES */
             --bg-color: #0d1117;
             --card-bg: #161b22;
             --text-main: #c9d1d9;
@@ -45,7 +44,6 @@
 
         .container { max-width: 1000px; margin: 0 auto; padding: 20px; flex: 1; width: 100%; }
 
-        /* HEADER */
         header {
             display: flex; justify-content: space-between; align-items: center;
             padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
@@ -63,15 +61,9 @@
         .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
         .fa-sun { color: var(--sun-color); filter: drop-shadow(0 0 3px var(--sun-color)); }
 
-        /* FILTERS */
         .controls-bar { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
-        
-        .filter-container {
-            display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
-        }
-
+        .filter-container { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
         .filter-label { font-size: 0.8rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; font-weight: bold; margin-right: 5px; }
-        
         .filter-btn {
             background-color: var(--card-bg); border: 1px solid var(--border); color: var(--text-muted);
             padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.85rem; font-weight: 600; transition: 0.2s;
@@ -80,9 +72,7 @@
         .filter-btn.zeroday-btn { border-color: var(--danger); color: var(--danger); }
         .filter-btn.zeroday-btn:hover, .filter-btn.zeroday-btn.active { background-color: var(--danger); color: #fff; }
 
-        /* LIST LAYOUT */
         .grid { display: flex; flex-direction: column; gap: 20px; }
-        
         .card {
             background-color: var(--card-bg); border: 1px solid var(--border); border-radius: 6px;
             padding: 20px; display: flex; flex-direction: column; position: relative;
@@ -98,18 +88,16 @@
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.7; } 100% { opacity: 1; } }
 
         .meta { display: flex; gap: 15px; margin-bottom: 8px; font-size: 0.75rem; font-family: 'JetBrains Mono'; align-items: center;}
-        
-        .source-badge { 
-            font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;
-            color: var(--source-badge-bg);
-        }
+        .source-badge { font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; color: var(--source-badge-bg); }
         .date-badge { color: var(--text-muted); }
         
-        h2 { font-size: 1.2rem; margin: 0 0 10px 0; line-height: 1.3; }
+        h2 { font-size: 1.2rem; margin: 0 0 12px 0; line-height: 1.3; }
         h2 a { color: var(--text-main); text-decoration: none; }
         h2 a:hover { color: var(--accent); text-decoration: underline; }
         
-        .summary { font-size: 0.95rem; line-height: 1.6; color: var(--text-muted); margin-bottom: 15px; }
+        .summary { font-size: 0.94rem; line-height: 1.65; color: var(--text-main); margin-bottom: 15px; }
+        .summary p { margin: 6px 0; }
+        .summary strong { color: var(--accent); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
 
         .card-footer {
             border-top: 1px solid var(--border); padding-top: 12px;
@@ -118,21 +106,13 @@
         .share-links { display: flex; gap: 15px; }
         .share-icon { color: var(--text-muted); font-size: 1.1rem; transition: 0.2s; }
         .share-icon:hover { color: var(--accent); transform: scale(1.1); }
-        .share-icon:hover .fa-x-twitter { color: var(--text-main); }
         
-        /* NO CONTENT MESSAGE */
         .no-content {
-            display: none; /* Hidden by default */
-            text-align: center;
-            padding: 40px;
-            background: var(--card-bg);
-            border: 1px dashed var(--border);
-            border-radius: 6px;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono';
+            display: none; text-align: center; padding: 40px;
+            background: var(--card-bg); border: 1px dashed var(--border);
+            border-radius: 6px; color: var(--text-muted); font-family: 'JetBrains Mono';
         }
 
-        /* PAGINATION */
         .pagination { display: flex; justify-content: center; gap: 10px; margin-top: 40px; }
         .page-btn {
             background: var(--card-bg); border: 1px solid var(--border); color: var(--text-main);
@@ -144,7 +124,6 @@
 
         footer { margin-top: 50px; text-align: center; color: var(--text-muted); font-size: 0.85rem; padding-bottom: 20px; }
         .heart { color: #ff003c; animation: beat 1s infinite alternate; display: inline-block; }
-        @keyframes beat { to { transform: scale(1.1); } }
         
         .export-btn {
             background-color: var(--card-bg); border: 1px solid var(--accent); color: var(--accent);
@@ -160,12 +139,12 @@
         <div>
             <h1>/// CYBER_INTEL_FEED</h1>
             <small style="font-family: 'JetBrains Mono'; color: var(--text-muted);">
-                Status: <span style="color:var(--accent)">ONLINE</span> | 2026-12-07 19:58 UTC
+                Status: <span style="color:var(--accent)">ONLINE</span> | 2026-12-07 20:07 UTC
             </small>
         </div>
         <div class="header-controls">
             <button class="icon-btn" id="themeToggle"><i class="fas fa-sun"></i></button>
-            <a href="https://github.com/merv3guler/cyber-news-feed" target="_blank" class="icon-btn" title="Go to Repo"><i class="fab fa-github"></i></a>
+            <a href="https://github.com/sahinaydin-ux/cyber-news-feed" target="_blank" class="icon-btn" title="Go to Repo"><i class="fab fa-github"></i></a>
         </div>
     </header>
 
@@ -176,11 +155,15 @@
             <button class="filter-btn zeroday-btn" onclick="applyFilter('zeroday')">ZERO DAY</button>
             
             
+            <button class="filter-btn" onclick="applyFilter('CISA Advisories')">CISA Advisories</button>
+            
+            <button class="filter-btn" onclick="applyFilter('CISA ICS (OT)')">CISA ICS (OT)</button>
+            
+            <button class="filter-btn" onclick="applyFilter('MSRC Updates')">MSRC Updates</button>
+            
             <button class="filter-btn" onclick="applyFilter('The Hacker News')">The Hacker News</button>
             
             <button class="filter-btn" onclick="applyFilter('BleepingComputer')">BleepingComputer</button>
-            
-            <button class="filter-btn" onclick="applyFilter('CISA Alerts')">CISA Alerts</button>
             
             <button class="filter-btn" onclick="applyFilter('Google Security')">Google Security</button>
             
@@ -219,10 +202,33 @@
             
             <div class="meta">
                 <span class="source-badge">The Register</span>
+                <span class="date-badge"> | 2026-12-07 20:03</span>
+            </div>
+            <h2><a href="https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091" target="_blank">Google pays $75K bounty for executing code in feedback forms</a></h2>
+            <div class="summary"><p><strong>Summary:</strong> Better to cough up a hefty bounty than deal with the fallout from an exploited flaw</p></div>
+
+            <div class="card-footer">
+                <div class="share-links">
+                    <a href="https://wa.me/?text=https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091" target="_blank" class="share-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/intent/tweet?text=Google pays $75K bounty for executing code in feedback forms&url=https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="mailto:?subject=Cyber Intel&body=Google pays $75K bounty for executing code in feedback forms - https://www.theregister.com/security/2026/12/07/google-pays-75k-bounty-for-executing-code-in-feedback-forms/5315091" class="share-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </article>
+        
+        <article class="card" 
+                 data-source="The Register" 
+                 data-zeroday="false">
+            
+            
+            
+            <div class="meta">
+                <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 19:30</span>
             </div>
             <h2><a href="https://www.theregister.com/security/2026/12/07/opentext-offloads-webroot-carbonite-and-zix-to-private-equity-backed-securonix/5315073" target="_blank">OpenText offloads Webroot, Carbonite and Zix to private equity-backed Securonix</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Canadian software giant offloads cybersecurity biz for $400M in cash and an IOU</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -236,16 +242,16 @@
         
         <article class="card" 
                  data-source="The Register" 
-                 data-zeroday="true">
+                 data-zeroday="false">
             
-            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+            
             
             <div class="meta">
                 <span class="source-badge">The Register</span>
                 <span class="date-badge"> | 2026-12-07 19:02</span>
             </div>
             <h2><a href="https://www.theregister.com/security/2026/12/07/max-severity-teamviewer-bug-chain-gives-attackers-rce-patch-now/5315077" target="_blank">Max-severity TeamViewer bug chain gives attackers RCE: patch now</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Race to patch before attackers develop exploits is on</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -268,7 +274,7 @@
                 <span class="date-badge"> | 2026-12-07 18:25</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" target="_blank">HashiCorp GitHub breach exposes keys used to publish software</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Hackers compromised two HashiCorp bot accounts to run credential-stealing workflows across 12 repositories, including Vault and major Terraform providers, likely stealing release-signing credentials. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -291,7 +297,7 @@
                 <span class="date-badge"> | 2026-12-07 18:20</span>
             </div>
             <h2><a href="https://www.darkreading.com/cybersecurity-operations/access-reviews-are-compliance-theater-what-reduces-risk" target="_blank">Access Reviews Are Compliance Theater; Here's What Actually Reduces Risk</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Most of today's access reviews focus on compliance rather than effectiveness. This is what you should do instead.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -314,7 +320,7 @@
                 <span class="date-badge"> | 2026-12-07 17:50</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html" target="_blank">AI-Assisted Hacker Breaches Apereo CAS Servers, Steals About 9,000 MFA Secrets</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> An unknown threat actor has been observed leveraging a large language model (LLM)-assisted workflow to target three different entities, with each attack "faster and more technically complex than the last." According to CrowdStrike Counter Adversary Operations (CAO), the "human guided agentic attack" took place between October 4 and 9, 2026, and involved the attacker compromising the Apereo</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -337,7 +343,7 @@
                 <span class="date-badge"> | 2026-12-07 17:42</span>
             </div>
             <h2><a href="https://www.theregister.com/security/2026/12/07/doordash-data-haul-tops-273m-email-addresses/5314992" target="_blank">DoorDash data haul tops 273M email addresses</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Some customers say Have I Been Pwned delivered their first warning, despite company's notification assurances</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -360,7 +366,7 @@
                 <span class="date-badge"> | 2026-12-07 16:15</span>
             </div>
             <h2><a href="https://www.theregister.com/security/2026/12/07/ethereum-foundation-flags-bn254-as-insecure-and-urges-tornado-cash-withdrawals/5314941" target="_blank">Ethereum Foundation flags BN254 as insecure and urges Tornado Cash withdrawals</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Warning concerns forged proofs that could unlock fraudulent payments, ordinary wallets remain unaffected</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -383,7 +389,7 @@
                 <span class="date-badge"> | 2026-12-07 16:12</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" target="_blank">⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> How much can go wrong while you're doing everything you're supposed to? Reading your work email, installing a tool with good reviews, visiting a familiar website, or paying for a newspaper subscription. All fairly boring activities. All feature in this week's security news. What's worth paying attention to is how little some of these attacks need from the victim. Even the software we use to get</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -391,29 +397,6 @@
                     <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
                     <a href="https://twitter.com/intent/tweet?text=⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More&url=https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
                     <a href="mailto:?subject=Cyber Intel&body=⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More - https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html" class="share-icon"><i class="fas fa-envelope"></i></a>
-                </div>
-            </div>
-        </article>
-        
-        <article class="card" 
-                 data-source="The Register" 
-                 data-zeroday="false">
-            
-            
-            
-            <div class="meta">
-                <span class="source-badge">The Register</span>
-                <span class="date-badge"> | 2026-12-07 16:00</span>
-            </div>
-            <h2><a href="https://www.theregister.com/security/2026/12/07/sponsored-raising-the-stakes-why-trusted-action-grade-data-is-non-negotiable-for-ai-agents/5314650" target="_blank">Raising the stakes: Why trusted, action-grade data is non-negotiable for AI agents</a></h2>
-            <div class="summary"></div>
-
-            <div class="card-footer">
-                <div class="share-links">
-                    <a href="https://wa.me/?text=https://www.theregister.com/security/2026/12/07/sponsored-raising-the-stakes-why-trusted-action-grade-data-is-non-negotiable-for-ai-agents/5314650" target="_blank" class="share-icon"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.theregister.com/security/2026/12/07/sponsored-raising-the-stakes-why-trusted-action-grade-data-is-non-negotiable-for-ai-agents/5314650" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
-                    <a href="https://twitter.com/intent/tweet?text=Raising the stakes: Why trusted, action-grade data is non-negotiable for AI agents&url=https://www.theregister.com/security/2026/12/07/sponsored-raising-the-stakes-why-trusted-action-grade-data-is-non-negotiable-for-ai-agents/5314650" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
-                    <a href="mailto:?subject=Cyber Intel&body=Raising the stakes: Why trusted, action-grade data is non-negotiable for AI agents - https://www.theregister.com/security/2026/12/07/sponsored-raising-the-stakes-why-trusted-action-grade-data-is-non-negotiable-for-ai-agents/5314650" class="share-icon"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
         </article>
@@ -429,7 +412,7 @@
                 <span class="date-badge"> | 2026-12-07 15:55</span>
             </div>
             <h2><a href="https://www.darkreading.com/vulnerabilities-threats/attackers-critical-microsoft-exchange-zero-day" target="_blank">Attackers Exploit Critical Microsoft Exchange Zero-Day Flaw</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> An unpatched vulnerability in on-premises versions of Exchange Server SE allows unauthenticated attackers to hijack users' Outlook Web Access sessions.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -443,16 +426,16 @@
         
         <article class="card" 
                  data-source="BleepingComputer" 
-                 data-zeroday="true">
+                 data-zeroday="false">
             
-            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+            
             
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-07 15:00</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/grand-theft-access-how-gta-vi-became-a-lure-in-a-cybercrime-ecosystem/" target="_blank">Grand Theft Access: How GTA VI Became a Lure in a Cybercrime Ecosystem</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Cybercriminals are exploiting interest in GTA VI to distribute infostealers, steal payment information, and deploy remote access malware. Flare examines the cybercrime ecosystem surrounding the game's launch and how compromised gaming PCs can expose corporate credentials and sessions. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -475,7 +458,7 @@
                 <span class="date-badge"> | 2026-12-07 14:51</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/doordash-hack-allegedly-exposed-274-million-email-addresses/" target="_blank">DoorDash hack allegedly exposed 274 million email addresses</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Breach notification service Have I Been Pwned (HIBP) received 274 million unique email addresses allegedly obtained from the DoorDash hack disclosed last week. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -498,7 +481,7 @@
                 <span class="date-badge"> | 2026-12-07 14:45</span>
             </div>
             <h2><a href="https://www.theregister.com/security/2026/12/07/hashicorps-keys-to-the-kingdom-allegedly-nicked-in-github-raid/5314969" target="_blank">HashiCorp's keys to the kingdom allegedly nicked in GitHub raid</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Researchers urge Terraform and Vault users to put upgrades on ice amid software supply chain fears</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -512,16 +495,16 @@
         
         <article class="card" 
                  data-source="The Hacker News" 
-                 data-zeroday="true">
+                 data-zeroday="false">
             
-            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+            
             
             <div class="meta">
                 <span class="source-badge">The Hacker News</span>
                 <span class="date-badge"> | 2026-12-07 13:44</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html" target="_blank">The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Attackers using AI only have to change one thing to beat a single-stage detection. An AI SOC is only as effective as the detections that feed it. When those detections focus on isolated indicators, attackers can change tactics mid-intrusion, move low and slow, or distribute activity across alerts that nobody has time to review. Detection needs to account for how these behaviors relate, across</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -544,7 +527,7 @@
                 <span class="date-badge"> | 2026-12-07 13:15</span>
             </div>
             <h2><a href="https://www.theregister.com/cyber-crime/2026/12/07/lg-battery-biz-pulls-plug-on-factories-worldwide-after-cyberattack/5314932" target="_blank">LG battery biz pulls plug on factories worldwide after cyberattack</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Tesla and GM supplier scrambles to restore production as wider LG Group investigates suspected intrusion</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -567,7 +550,7 @@
                 <span class="date-badge"> | 2026-12-07 12:56</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html" target="_blank">TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> TeamViewer on Monday released security updates for all supported platforms, including a fix for a critical vulnerability chain that could allow an attacker to execute code over a network. The vulnerability, tracked as CVE-2026-125690, carries a CVSS score of 10.0, indicating maximum severity. "Successful exploitation could allow an attacker to execute code on affected devices over a network.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -590,7 +573,7 @@
                 <span class="date-badge"> | 2026-12-07 12:21</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/teamviewer-urges-customers-to-patch-max-severity-rce-chain/" target="_blank">TeamViewer urges customers to patch max severity RCE chain</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Remote access software company TeamViewer warned customers on Monday to immediately patch a chain of vulnerabilities that can let attackers execute code remotely on unpatched systems. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -613,7 +596,7 @@
                 <span class="date-badge"> | 2026-12-07 12:03</span>
             </div>
             <h2><a href="https://www.schneier.com/blog/archives/2026/12/privacy-violations-in-llms.html" target="_blank">Privacy Violations in LLMs</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Turns out LLMs regularly violate privacy: We sent nearly two million AI prompts containing unique, trackable secrets to AI providers, then watched where those secrets surfaced. What we found revealed security breaches, prompt theft, and widespread failures to protect customer data. Over a five-month period from July through November 2026, we submitted approximately two million prompts containing unique URLs and canary token credentials to widely used AI services and monitored what happened...</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -636,7 +619,7 @@
                 <span class="date-badge"> | 2026-12-07 11:45</span>
             </div>
             <h2><a href="https://www.theregister.com/security/2026/12/07/remember-that-week-when-the-sky-was-falling-because-encryption-was-almost-broken-only-except-it-wasnt-at-all/5314769" target="_blank">Remember that week when the sky was falling because encryption was almost broken, only except it wasn't at all?</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> But, hey, it's never too early to start moving to better encryption</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -659,7 +642,7 @@
                 <span class="date-badge"> | 2026-12-07 11:39</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html" target="_blank">Poland’s PM Says NSO Group Had Full Access to Data Gathered Through Pegasus Spyware</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Polish Prime Minister Donald Tusk last week disclosed that NSO Group, the Israeli company behind the Pegasus spyware, had complete access to private data the former governing party of the country gathered from spying on political opponents, including himself and his family. "Poland was ruled for years by an organized criminal group," Tusk wrote in an X post, referring to the Law and Justice (</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -682,7 +665,7 @@
                 <span class="date-badge"> | 2026-12-07 11:18</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/nrg-energy-discloses-data-breach-exposing-customer-information/" target="_blank">NRG Energy discloses data breach exposing customer information</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Fortune 500 company NRG Energy has disclosed a data breach after attackers stole the personal information of an unknown number of customers. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -705,7 +688,7 @@
                 <span class="date-badge"> | 2026-12-07 09:34</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/" target="_blank">CISA warns of Microsoft Azure vulnerability exploited in attacks</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> The US Cybersecurity and Infrastructure Security Agency (CISA) ordered government agencies to mitigate a Microsoft Azure API Management (APIM) flaw (tracked as CVE-2026-139934) that has been exploited to steal API credentials. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -713,6 +696,98 @@
                     <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
                     <a href="https://twitter.com/intent/tweet?text=CISA warns of Microsoft Azure vulnerability exploited in attacks&url=https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
                     <a href="mailto:?subject=Cyber Intel&body=CISA warns of Microsoft Azure vulnerability exploited in attacks - https://www.bleepingcomputer.com/news/security/cisa-warns-of-microsoft-azure-vulnerability-exploited-in-attacks/" class="share-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </article>
+        
+        <article class="card" 
+                 data-source="MSRC Updates" 
+                 data-zeroday="true">
+            
+            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+            
+            <div class="meta">
+                <span class="source-badge">MSRC Updates</span>
+                <span class="date-badge"> | 2026-12-07 09:19</span>
+            </div>
+            <h2><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684" target="_blank">CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability</a></h2>
+            <div class="summary"><p><strong>Summary:</strong> Information published.</p></div>
+
+            <div class="card-footer">
+                <div class="share-links">
+                    <a href="https://wa.me/?text=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684" target="_blank" class="share-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/intent/tweet?text=CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability&url=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="mailto:?subject=Cyber Intel&body=CVE-2024-39684 Github: CVE-2024-39684 TenCent RapidJSON Elevation of Privilege Vulnerability - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-39684" class="share-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </article>
+        
+        <article class="card" 
+                 data-source="MSRC Updates" 
+                 data-zeroday="true">
+            
+            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+            
+            <div class="meta">
+                <span class="source-badge">MSRC Updates</span>
+                <span class="date-badge"> | 2026-12-07 09:19</span>
+            </div>
+            <h2><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517" target="_blank">CVE-2024-38517 Github: CVE-2024-38517 TenCent RapidJSON Elevation of Privilege Vulnerability</a></h2>
+            <div class="summary"><p><strong>Summary:</strong> Information published.</p></div>
+
+            <div class="card-footer">
+                <div class="share-links">
+                    <a href="https://wa.me/?text=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517" target="_blank" class="share-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/intent/tweet?text=CVE-2024-38517 Github: CVE-2024-38517 TenCent RapidJSON Elevation of Privilege Vulnerability&url=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="mailto:?subject=Cyber Intel&body=CVE-2024-38517 Github: CVE-2024-38517 TenCent RapidJSON Elevation of Privilege Vulnerability - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2024-38517" class="share-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </article>
+        
+        <article class="card" 
+                 data-source="MSRC Updates" 
+                 data-zeroday="true">
+            
+            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+            
+            <div class="meta">
+                <span class="source-badge">MSRC Updates</span>
+                <span class="date-badge"> | 2026-12-07 09:15</span>
+            </div>
+            <h2><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487" target="_blank">CVE-2023-44487 MITRE: CVE-2023-44487 HTTP/2 Rapid Reset Attack</a></h2>
+            <div class="summary"><p><strong>Summary:</strong> Information published.</p></div>
+
+            <div class="card-footer">
+                <div class="share-links">
+                    <a href="https://wa.me/?text=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487" target="_blank" class="share-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/intent/tweet?text=CVE-2023-44487 MITRE: CVE-2023-44487 HTTP/2 Rapid Reset Attack&url=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="mailto:?subject=Cyber Intel&body=CVE-2023-44487 MITRE: CVE-2023-44487 HTTP/2 Rapid Reset Attack - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-44487" class="share-icon"><i class="fas fa-envelope"></i></a>
+                </div>
+            </div>
+        </article>
+        
+        <article class="card" 
+                 data-source="MSRC Updates" 
+                 data-zeroday="true">
+            
+            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+            
+            <div class="meta">
+                <span class="source-badge">MSRC Updates</span>
+                <span class="date-badge"> | 2026-12-07 09:14</span>
+            </div>
+            <h2><a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464" target="_blank">CVE-2023-0464 OpenSSL: CVE-2023-0464 Excessive Resource Usage Verifying X.509 Policy Constraints</a></h2>
+            <div class="summary"><p><strong>Summary:</strong> Information published.</p></div>
+
+            <div class="card-footer">
+                <div class="share-links">
+                    <a href="https://wa.me/?text=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464" target="_blank" class="share-icon"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.linkedin.com/sharing/share-offsite/?url=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464" target="_blank" class="share-icon"><i class="fab fa-linkedin"></i></a>
+                    <a href="https://twitter.com/intent/tweet?text=CVE-2023-0464 OpenSSL: CVE-2023-0464 Excessive Resource Usage Verifying X.509 Policy Constraints&url=https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464" target="_blank" class="share-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                    <a href="mailto:?subject=Cyber Intel&body=CVE-2023-0464 OpenSSL: CVE-2023-0464 Excessive Resource Usage Verifying X.509 Policy Constraints - https://msrc.microsoft.com/update-guide/vulnerability/CVE-2023-0464" class="share-icon"><i class="fas fa-envelope"></i></a>
                 </div>
             </div>
         </article>
@@ -728,7 +803,7 @@
                 <span class="date-badge"> | 2026-12-07 08:30</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/" target="_blank">Microsoft warns of Exchange Server zero-day exploited in attacks</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> On Sunday, Microsoft shared mitigations for a critical-severity Exchange Server zero-day flaw exploited in cross-site scripting (XSS) attacks targeting Outlook Web Access (OWA) users. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -751,7 +826,7 @@
                 <span class="date-badge"> | 2026-12-07 08:28</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/patchwork-hackers-target-123.html" target="_blank">Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Cybersecurity researchers have disclosed multiple cyber espionage campaigns orchestrated by an India-nexus threat actor dubbed Patchwork (aka Chinastrats, Dropping Elephant, Louse, Operation Hangover, Quilted Tiger, and Zinc Emerson) targeting various organizations in Pakistan, China, and Sri Lanka. Targets of the spear-phishing attacks primarily include government entities, telecommunications</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -774,7 +849,7 @@
                 <span class="date-badge"> | 2026-12-07 06:16</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html" target="_blank">New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Attackers are exploiting a previously unknown vulnerability in Outlook Web Access, the webmail interface of on-premises Microsoft Exchange Server, Microsoft said on Sunday. A specially crafted email can run malicious JavaScript in the reader's webmail session when it is opened and certain other interaction conditions are met. The flaw, tracked as CVE-2026-145693 (CVSS score: 9.3), affects</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -797,7 +872,7 @@
                 <span class="date-badge"> | 2026-12-07 05:42</span>
             </div>
             <h2><a href="https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html" target="_blank">Apache Warns of Critical 9.8-Rated Submarine Vulnerability With No Patch Planned</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Apache has disclosed details of a critical unpatched flaw in Submarine, an end-to-end machine learning platform, that could be exploited to sidestep API access restrictions. The vulnerability, tracked as CVE-2026-129817, carries a CVSS score of 9.8. It has been described as a case of improper authentication. At a high level, the issue allows authorization rules on the API to be bypassed,</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -820,7 +895,7 @@
                 <span class="date-badge"> | 2026-12-07 02:15</span>
             </div>
             <h2><a href="https://isc.sans.edu/diary/rss/33580" target="_blank">ISC Stormcast For Monday, December 7th, 2026 https://isc.sans.edu/podcastdetail/10206, (Mon, Dec 7th)</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> (c) SANS Internet Storm Center. https://isc.sans.edu Creative Commons Attribution-Noncommercial 3.0 United States License.</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -834,16 +909,16 @@
         
         <article class="card" 
                  data-source="BleepingComputer" 
-                 data-zeroday="true">
+                 data-zeroday="false">
             
-            <div class="zeroday-banner">⚠️ ZERO-DAY DETECTED</div>
+            
             
             <div class="meta">
                 <span class="source-badge">BleepingComputer</span>
                 <span class="date-badge"> | 2026-12-06 21:27</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/artexpot-honeypot-exploits-artex-ai-flaws-to-hack-back-attackers/" target="_blank">ArtexPot honeypot exploits ARTEX AI flaws to hack back attackers</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> An open-source honeypot called ArtexPot turns the tables on the ARTEX AI pentesting framework by exploiting a flaw in the platform to "hack back" and compromise the attacker's environment. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -866,7 +941,7 @@
                 <span class="date-badge"> | 2026-12-06 21:21</span>
             </div>
             <h2><a href="https://isc.sans.edu/diary/rss/33578" target="_blank">Wireshark 5.0.0 Released, (Sun, Dec 6th)</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> A new major Wireshark version was released: version 5.&#xd;</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -889,7 +964,7 @@
                 <span class="date-badge"> | 2026-12-06 21:01</span>
             </div>
             <h2><a href="https://www.bleepingcomputer.com/news/security/liberty-mutual-investigates-data-breach-after-hackers-email-customers/" target="_blank">Liberty Mutual investigates data breach after hackers email customers</a></h2>
-            <div class="summary"></div>
+            <div class="summary"><p><strong>Summary:</strong> Liberty Mutual is investigating a data breach involving a third-party vendor after a new data extortion group known as Redwire began emailing customers, claiming to have stolen and leaked their personal information. [...]</p></div>
 
             <div class="card-footer">
                 <div class="share-links">
@@ -915,19 +990,17 @@
     </div>
 
     <footer>
-        Developed by <a href="https://github.com/merv3guler/cyber-news-feed" style="color:var(--text-main);text-decoration:none;font-weight:bold;">Merve Guler</a> 
+        Developed by <a href="https://github.com/sahinaydin-ux/cyber-news-feed" style="color:var(--text-main);text-decoration:none;font-weight:bold;">Merve Guler</a> 
         <span class="heart">🩷</span>
     </footer>
 </div>
 
 <script>
-    // --- VARIABLES ---
     const cards = Array.from(document.querySelectorAll('.card'));
     const itemsPerPage = 9; 
     let currentPage = 1;
     let filteredCards = cards; 
 
-    // --- 1. THEME TOGGLE ---
     const toggleBtn = document.getElementById('themeToggle');
     const icon = toggleBtn.querySelector('i');
     const body = document.body;
@@ -951,7 +1024,6 @@
         }
     });
 
-    // --- 2. FILTER LOGIC ---
     function applyFilter(criteria) {
         document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
         event.target.classList.add('active');
@@ -966,7 +1038,6 @@
             return false;
         });
 
-        // Show/Hide No Content Message
         const noContentMsg = document.getElementById('noContentMsg');
         const grid = document.getElementById('newsGrid');
         
@@ -982,10 +1053,8 @@
         renderPagination();
     }
 
-    // --- 3. PAGINATION LOGIC ---
     function renderPagination() {
         const totalPages = Math.ceil(filteredCards.length / itemsPerPage);
-        
         cards.forEach(card => card.style.display = 'none');
 
         const start = (currentPage - 1) * itemsPerPage;
@@ -997,8 +1066,6 @@
         document.getElementById('pageInfo').innerText = `Page ${currentPage} of ${totalPages || 1}`;
         document.getElementById('prevBtn').disabled = currentPage === 1;
         document.getElementById('nextBtn').disabled = currentPage >= totalPages;
-        
-        // Hide pagination if no items or fit in one page
         document.getElementById('paginationControls').style.display = (filteredCards.length > 0 && totalPages > 1) ? 'flex' : 'none';
     }
 
@@ -1008,7 +1075,6 @@
         window.scrollTo(0, 0); 
     }
 
-    // --- 4. EXCEL EXPORT ---
     function exportToExcel() {
         let csv = "Source,Date,Title,Link,Summary\n";
         filteredCards.forEach(card => {
@@ -1027,9 +1093,7 @@
         document.body.removeChild(link);
     }
 
-    // Initial render
     renderPagination();
-
 </script>
 </body>
 </html>
