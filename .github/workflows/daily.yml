@@ -2,7 +2,7 @@ name: Daily Cyber Update
 
 on:
   schedule:
-    - cron: '0 8 * * *'
+    - cron: '0 5 * * *' # UTC 05:00 -> Türkiye Saati (GMT+3) 08:00
   workflow_dispatch:
 
 permissions:
